@@ -1,29 +1,48 @@
 import type { ChatMessage } from './types/chat';
 import { useState, useEffect, type FormEvent } from 'react';
 import { socket } from './lib/socket';
+import { DEFAULT_ROOMS } from './lib/constants';
 import JoinForm from './components/JoinForm'
 import MessageList from './components/MessageList';
 import MessageForm from './components/MessageForm';
+import RoomSelector from './components/RoomSelector';
 
 
 export default function App() {
   const [username, setUsername] = useState<string>('');
-  const [chatLog, setChatLog] = useState<ChatMessage[]>([]);
+  const [currentRoom, setCurrentRoom] = useState<string>('general');
+  const [messagesByRoom, setMessagesByRoom] = useState<Record<string, ChatMessage[]>>({});
+  
 
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
-      setChatLog((prev) => [...prev, data]);
+      setMessageByRoom((prev) => ({ 
+        ...prev, [data.room]: [...(prev[data.room] || []), data],
+      }));
     };
     socket.on('receive_message', handleReceive);
+    
     return () => {
       socket.off('receive_message', handleReceive);
     };
   }, []);
   
+  const handleJoin = (name: string) => {
+    setUsername(name);
+    socket.emit('join_room', currentRoom);
+  }
+
+  const handleRoomChange = (newRoom: string) => {
+    if (newRoom === currentRoom) return;
+    socket.emit('leave_room', currentRoom);
+    socket.emit('join_room', newRoom);
+    setCurrentRoom(newRoom);
+  }
 
   const sendMessage = (text: string) => {
     const payload: ChatMesage = {
       id: Date.now(),
+      room: currentRoom,
       author: username,
       text: text,
       time: new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})
@@ -33,13 +52,14 @@ export default function App() {
   };
 
   if (!username) {
-    return (<JoinForm onJoin={setUsername} />)
+    return (<JoinForm onJoin={handleJoin} />)
   }
-
+  const currentMessages = messagesByRoom[currentRoom] || [];
   return (
     <div className="chat">
-      <h2>Room Chat ({username})</h2>
-      <MessageList messages={chatLog} />
+      <h2>#{currentRoom} ({username})</h2>
+      <RoomSelector currentRoom={currentRoom} rooms={DEFAULT_ROOMS} onSelectRoom={handleRoomChange} />
+      <MessageList messages={currentMessages} />
       <MessageForm onSendMessage={sendMessage} />
     </div>
   )

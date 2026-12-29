@@ -1,10 +1,17 @@
 import type { ChatMessage } from '../types/chat';
+import { useEffect, useRef } from 'react';
 
 interface MessageListProps {
   messages: ChatMessage[];
 }
 
 function MessageList({ messages }: MessageListProps) {
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages])
+
   return (
     <div className="message-list">
         {messages.map((msg) => (
@@ -13,6 +20,7 @@ function MessageList({ messages }: MessageListProps) {
             <div className="message-text">{msg.text}</div>
           </div>
         ))}
+        <div ref={bottomRef}></div>
     </div>
   )
 }

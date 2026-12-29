@@ -10,5 +10,7 @@ export interface ServerToClientEvents {
 }
 
 export interface ClientToServerEvents {
+  join_room: (room: string) => void;
+  leave_room: (room: string) => void;
   send_message: (data: ChatMessage) => void;
 }

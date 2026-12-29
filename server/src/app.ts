@@ -22,10 +22,18 @@ const io = new Server<CLientToServerEvents, ServerToClientEvents>(server, {
 
 io.on('connection', (socket) => {
   console.info(`Uesr connected: ${socket.id}`);
+  socket.on('join_room', (room) => {
+    socket.join(room);
+    console.info(`User ${socket.id} joined room ${room}`)
+  });
+  socket.on('leave_room', (room) => {
+    socket.join(room);
+    console.info(`User ${socket.id} left room: ${room}`)
+  });
 
   socket.on('send_message', (data) => {
-    io.emit('receive_message', data);
-  })
+    io.to(data.room).emit('receive_message', data);
+  });
 
   socket.on('disconnect', () => {
     console.info(`User disconnected: ${socket.id}`);

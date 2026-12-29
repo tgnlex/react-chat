@@ -1,0 +1,14 @@
+.chat {
+  max-width: 500px;
+  margin: 2rem auto;
+  font-family: sans-serif;
+}
+.message-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.message-input {
+  flex: 1;
+  padding: 0.5rem;
+}

@@ -3,7 +3,7 @@ import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
-
+import { saveMessage, getMessagesByRoom } from './lib/db.ts';
 const app = express();
 
 app.use(cors());
@@ -25,6 +25,9 @@ io.on('connection', (socket) => {
   socket.on('join_room', (room) => {
     socket.join(room);
     console.info(`User ${socket.id} joined room ${room}`);
+
+    const history = getMessagesByRoom(room);
+    socket.emit('room_history', { room, messages: history });
   });
   socket.on('leave_room', (room) => {
     socket.leave(room);
@@ -32,7 +35,8 @@ io.on('connection', (socket) => {
   });
 
   socket.on('send_message', (data) => {
-    io.to(data.room).emit('receive_message', data);
+    const savedMessage = saveMessage({ room: data.room, author: data.author, text: data.text, time: data.time });
+    io.to(data.room).emit('receive_message', savedMessage);
   });
 
   socket.on('disconnect', () => {

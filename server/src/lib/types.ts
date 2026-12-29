@@ -7,6 +7,7 @@ export interface ChatMessage {
 
 export interface ServerToClientEvents {
   receive_message: (data: ChatMessage) => void;
+  room_history: (data: { room: stringp; messages: ChatMessage[] }) => void;
 }
 
 export interface ClientToServerEvents {

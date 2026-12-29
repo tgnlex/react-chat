@@ -16,14 +16,18 @@ export default function App() {
 
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
-      setMessagesByRoom((prev) => ({ 
-        ...prev, [data.room]: [...(prev[data.room] || []), data],
-      }));
+      setMessagesByRoom((prev) => ({ ...prev, [data.room]: [...(prev[data.room] || []), data],}));
     };
+
+    const handleHistory = ({room, messages}: {room: string, messages: ChatMessage[]}) => {
+      setMessagesByRoom((prev) => ({...prev, [room]: messages }));
+    }
+
     socket.on('receive_message', handleReceive);
-    
+    socket.on('room_history', handleHistory);
     return () => {
       socket.off('receive_message', handleReceive);
+      socket.off('room_history', handleHistory);
     };
   }, []);
   

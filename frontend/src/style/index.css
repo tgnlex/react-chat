@@ -1,7 +1,9 @@
 @import "./abstract/variables.css";
 @import "./components/chat.css";
 @import "./components/message-list.css";
+@import "./components/message-form.css";
 @import "./components/join-form.css";
+@import "./components/room-selector.css";
 
 :root {
   font: 18px/145% var(--sans);
@@ -38,6 +40,9 @@
 }
 
 body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--sans); 
   margin: 0;
 }
 

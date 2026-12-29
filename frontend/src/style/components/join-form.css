@@ -1,4 +1,43 @@
 
 .join-form {
+  max-width: 360px;
+  margin: 15vh auto;
   padding: 2rem;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
+
+.join-form h2 {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.join-form input {
+  background-color: var(--bg-app);
+  border: var(--input-border);
+  border-radius: var(--input-radius);
+  color: var(--text-primary);
+  padding: var(--input-pad);
+  font-size: var(--input-fs);
+  outline: none;
+}
+
+.join-form input:focus {
+  border-color: var(--accent);
+}
+
+.join-form button {
+  background-color: var(--accent);
+  color: var(--btn-primary);
+  border: none;
+  border-radius: var(--btn-radius);
+  padding: var(--btn-pad);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--btn-transition);
+}
+

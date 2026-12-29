@@ -16,7 +16,7 @@ export default function App() {
 
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
-      setMessageByRoom((prev) => ({ 
+      setMessagesByRoom((prev) => ({ 
         ...prev, [data.room]: [...(prev[data.room] || []), data],
       }));
     };
@@ -35,7 +35,7 @@ export default function App() {
   const handleRoomChange = (newRoom: string) => {
     if (newRoom === currentRoom) return;
     socket.emit('leave_room', currentRoom);
-    socket.emit('join_room', newRoom);
+    socket.emit('join_room', currentRoom);
     setCurrentRoom(newRoom);
   }
 
@@ -56,11 +56,21 @@ export default function App() {
   }
   const currentMessages = messagesByRoom[currentRoom] || [];
   return (
-    <div className="chat">
-      <h2>#{currentRoom} ({username})</h2>
-      <RoomSelector currentRoom={currentRoom} rooms={DEFAULT_ROOMS} onSelectRoom={handleRoomChange} />
-      <MessageList messages={currentMessages} />
-      <MessageForm onSendMessage={sendMessage} />
+    <div className="chat-container">
+      <aside className="chat-sidebar">
+        <div className="sidebar-header">
+          <h2>Channels</h2>
+        </div>
+        <RoomSelector currentRoom={currentRoom} rooms={DEFAULT_ROOMS} onSelectRoom={handleRoomChange} />
+      </aside>
+
+      <main className="chat-main">
+        <header className="chat-header">
+          <h2>#{currentRoom} ({username})</h2>
+        </header>
+        <MessageList messages={currentMessages} />
+        <MessageForm onSendMessage={sendMessage} />
+      </main>
     </div>
   )
 }

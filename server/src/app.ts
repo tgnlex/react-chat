@@ -13,7 +13,7 @@ app.set('client', 'http://localhost:5173');
 
 const server = http.createServer(app);
 
-const io = new Server<CLientToServerEvents, ServerToClientEvents>(server, {
+const io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
   cors: {
     origin: app.get('client'),
     methods: ['GET', 'POST']
@@ -24,11 +24,11 @@ io.on('connection', (socket) => {
   console.info(`Uesr connected: ${socket.id}`);
   socket.on('join_room', (room) => {
     socket.join(room);
-    console.info(`User ${socket.id} joined room ${room}`)
+    console.info(`User ${socket.id} joined room ${room}`);
   });
   socket.on('leave_room', (room) => {
-    socket.join(room);
-    console.info(`User ${socket.id} left room: ${room}`)
+    socket.leave(room);
+    console.info(`User ${socket.id} left room: ${room}`);
   });
 
   socket.on('send_message', (data) => {

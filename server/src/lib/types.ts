@@ -1,13 +1,16 @@
 export interface ChatMessage {
   id: number;
+  room: string;
   author: string;
   text:  string;
   time: string;
+  isSystem?: boolean;
 }
 
 export interface ServerToClientEvents {
   receive_message: (data: ChatMessage) => void;
-  room_history: (data: { room: stringp; messages: ChatMessage[] }) => void;
+  room_history: (data: { room: string; messages: ChatMessage[] }) => void;
+  room_users: (data: { room: string; users: string[] }) => void;
 }
 
 export interface ClientToServerEvents {

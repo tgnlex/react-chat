@@ -6,13 +6,14 @@ import JoinForm from './components/JoinForm'
 import MessageList from './components/MessageList';
 import MessageForm from './components/MessageForm';
 import RoomSelector from './components/RoomSelector';
-
+import UserList from './components/UserList';
 
 export default function App() {
   const [username, setUsername] = useState<string>('');
   const [currentRoom, setCurrentRoom] = useState<string>('general');
   const [messagesByRoom, setMessagesByRoom] = useState<Record<string, ChatMessage[]>>({});
-  
+  const [usersByRoom, setUsersByRoom] = useState<Record<string, string[]>>({});
+
 
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
@@ -22,29 +23,35 @@ export default function App() {
     const handleHistory = ({room, messages}: {room: string, messages: ChatMessage[]}) => {
       setMessagesByRoom((prev) => ({...prev, [room]: messages }));
     }
+    
+    const handleUsers = ({ room, users}: { room: string; users: string[]}) => {
+      setUsersByRoom((prev) => ({ ...prev, [room]: users}));
+    }
 
     socket.on('receive_message', handleReceive);
     socket.on('room_history', handleHistory);
+    socket.on('room_users', handleUsers);
     return () => {
       socket.off('receive_message', handleReceive);
       socket.off('room_history', handleHistory);
+      socket.off('room_users', handleUsers);
     };
   }, []);
   
   const handleJoin = (name: string) => {
     setUsername(name);
-    socket.emit('join_room', currentRoom);
+    socket.emit('join_room', { room: currentRoom, username: name });
   }
 
   const handleRoomChange = (newRoom: string) => {
     if (newRoom === currentRoom) return;
     socket.emit('leave_room', currentRoom);
-    socket.emit('join_room', currentRoom);
+    socket.emit('join_room', { room: newRoom, username });
     setCurrentRoom(newRoom);
   }
 
   const sendMessage = (text: string) => {
-    const payload: ChatMesage = {
+    const payload: ChatMessage = {
       id: Date.now(),
       room: currentRoom,
       author: username,
@@ -58,7 +65,9 @@ export default function App() {
   if (!username) {
     return (<JoinForm onJoin={handleJoin} />)
   }
+
   const currentMessages = messagesByRoom[currentRoom] || [];
+  const currentUsers = usersByRoom[currentRoom] || [];
   return (
     <div className="chat-container">
       <aside className="chat-sidebar">
@@ -75,6 +84,7 @@ export default function App() {
         <MessageList messages={currentMessages} />
         <MessageForm onSendMessage={sendMessage} />
       </main>
+      <UserList users={currentUsers} currentUser={username} />
     </div>
   )
 }

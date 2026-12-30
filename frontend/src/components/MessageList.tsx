@@ -14,7 +14,13 @@ function MessageList({ messages }: MessageListProps) {
 
   return (
     <div className="message-list">
-        {messages.map((msg) => (
+        {messages.map((msg) =>
+          msg.isSystem ? (
+            <div key={msg.id} className="system-message">
+              <span className="system-message-text">{msg.text}</span>
+              <small className="system-message-time">{msg.time}</small>
+            </div>
+          ) : (
           <div key={msg.id} className="message-item">
             <strong className="message-author">{msg.author}</strong> <small className="message-time">{msg.time}</small>
             <div className="message-text">{msg.text}</div>

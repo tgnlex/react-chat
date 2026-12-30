@@ -13,7 +13,7 @@ export default function App() {
   const [currentRoom, setCurrentRoom] = useState<string>('general');
   const [messagesByRoom, setMessagesByRoom] = useState<Record<string, ChatMessage[]>>({});
   const [usersByRoom, setUsersByRoom] = useState<Record<string, string[]>>({});
-
+  const [typingUsersByRoom, setTypingUsersByRoom] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
@@ -27,17 +27,47 @@ export default function App() {
     const handleUsers = ({ room, users}: { room: string; users: string[]}) => {
       setUsersByRoom((prev) => ({ ...prev, [room]: users}));
     }
+    const handleUserTyping = ({ room, username: typingUser}: { room: string, username: string}) => {
+      setTypingUsersByRoom((prev) => {
+        const existing = prev[room] || [];
+        if (existing.includes(typingUser)) return prev;
+        return { ...prev, [room]: [...existing, typingUser] };
+      });
+    };
 
+    const handleUserStopTyping = ({ room: username, username: typingUser}: { room: string; username: string }) => {
+      setTypingUsersByRoom((prev) => ({
+        ...prev,
+        [room]: (prev[room] || []).filter((u) => u !== typingUser),
+      }));
+    };
+    
+    socket.on('user_typing', handleUserTyping);
+    socket.on('user_stop_typing', handleUserStopTyping);
     socket.on('receive_message', handleReceive);
     socket.on('room_history', handleHistory);
     socket.on('room_users', handleUsers);
     return () => {
+      socket.off('user_typing', handleUserTyping);
+      socket.off('user_stop_typing', handleUserStopTyping);
       socket.off('receive_message', handleReceive);
       socket.off('room_history', handleHistory);
       socket.off('room_users', handleUsers);
     };
   }, []);
-  
+  const handleTypingChange = (isTyping: boolean) => {
+    socket.emit(isTyping ? 'typing': 'stop_typing', {
+      room: currentRoom,
+      username: username
+    });
+  };
+
+  const formatTypingText = (users: string[]) => {
+    if (users.length === 0) return '';
+    if (users.length === 1) return `${users[0] }is typing...`;
+    if (users.length === 2) return `${users[0]} and ${users[1]} are typing}`;
+    return `${users.length} people are typing...`;
+  }
   const handleJoin = (name: string) => {
     setUsername(name);
     socket.emit('join_room', { room: currentRoom, username: name });
@@ -68,6 +98,7 @@ export default function App() {
 
   const currentMessages = messagesByRoom[currentRoom] || [];
   const currentUsers = usersByRoom[currentRoom] || [];
+  const typingUsers = typingUsersByRoom[currentRoom] || [];
   return (
     <div className="chat-container">
       <aside className="chat-sidebar">
@@ -82,7 +113,8 @@ export default function App() {
           <h2>#{currentRoom} ({username})</h2>
         </header>
         <MessageList messages={currentMessages} />
-        <MessageForm onSendMessage={sendMessage} />
+        <div className="typing-indicator">{formatTypingText(typingUsers)}</div>
+        <MessageForm onSendMessage={sendMessage} onTypingChange={handleTypingChange} />
       </main>
       <UserList users={currentUsers} currentUser={username} />
     </div>

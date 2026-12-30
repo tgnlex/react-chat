@@ -54,6 +54,7 @@ io.on('connection', (socket) => {
     if (user && user.room === room) {
       activeUsers.delete(socket.id);
       io.to(room).emit('room_users', { room, users: getUsersInRoom(room) });
+      socket.to(room).emit('user_stop_typing', { room, username: user.username });
       socket.to(room).emit('receive_message', createSystemMessage(room, `${user.username} left #${room}`));
     }
     console.info(`User ${socket.id} left room: ${room}`);
@@ -63,6 +64,14 @@ io.on('connection', (socket) => {
     const savedMessage = saveMessage({ room: data.room, author: data.author, text: data.text, time: data.time });
     io.to(data.room).emit('receive_message', savedMessage);
   });
+  
+  socket.on('typing', ({ room, username }) => {
+    socket.to(room).emit('user_typing', { room, username });
+  });
+  
+  socket.on('stop_typing', ({ room, username}) => {
+    socket,to(room).emit('user_stop_typing', { room, username });
+  })
 
   socket.on('disconnect', () => {
     const user = activeUsers.get(socket.id);

@@ -70,7 +70,7 @@ io.on('connection', (socket) => {
   });
   
   socket.on('stop_typing', ({ room, username}) => {
-    socket,to(room).emit('user_stop_typing', { room, username });
+    socket.to(room).emit('user_stop_typing', { room, username });
   })
 
   socket.on('disconnect', () => {

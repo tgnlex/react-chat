@@ -41,3 +41,12 @@
   transition: var(--btn-transition);
 }
 
+.join-error {
+  color: var(--error-text);
+  background-color: var(--error-bg);
+  border: var(--error-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  text-align: center;
+}

@@ -14,7 +14,7 @@ export default function App() {
   const [messagesByRoom, setMessagesByRoom] = useState<Record<string, ChatMessage[]>>({});
   const [usersByRoom, setUsersByRoom] = useState<Record<string, string[]>>({});
   const [typingUsersByRoom, setTypingUsersByRoom] = useState<Record<string, string[]>>({});
-
+  const [joinError, setJoinError] = useState<string>('');
   useEffect(() => {
     const handleReceive = (data: ChatMessage) => {
       setMessagesByRoom((prev) => ({ ...prev, [data.room]: [...(prev[data.room] || []), data],}));
@@ -55,6 +55,7 @@ export default function App() {
       socket.off('room_users', handleUsers);
     };
   }, []);
+
   const handleTypingChange = (isTyping: boolean) => {
     socket.emit(isTyping ? 'typing': 'stop_typing', {
       room: currentRoom,
@@ -69,8 +70,14 @@ export default function App() {
     return `${users.length} people are typing...`;
   }
   const handleJoin = (name: string) => {
-    setUsername(name);
-    socket.emit('join_room', { room: currentRoom, username: name });
+    socket.emit('join_room', { room: currentRoom, username: name }, (response) => {
+      if (response.ok) {
+        setJoinError('');
+        setUsername(name);
+      } else {
+        setJoinError(response.error || 'Unable to join chat.');
+      }
+    });
   }
 
   const handleRoomChange = (newRoom: string) => {
@@ -93,7 +100,7 @@ export default function App() {
   };
 
   if (!username) {
-    return (<JoinForm onJoin={handleJoin} />)
+    return (<JoinForm onJoin={handleJoin} error={joinError} />)
   }
 
   const currentMessages = messagesByRoom[currentRoom] || [];

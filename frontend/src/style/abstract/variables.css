@@ -27,5 +27,10 @@
   --input-radius: 8px;
   --input-pad: 0.75rem 1rem;
   --input-fs: 0.95rem;
+
+  --error-rgb: 248, 113, 133;
+  --error-text: rgba(var(--error-rgb), 1);
+  --error-bg: rgba(var(--error-rgb), 0.12);
+  --error-border: 1px solid rgba(var(--error-rgb), 0.35);
 }
 

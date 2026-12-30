@@ -1,10 +1,11 @@
-import type { ClientToServerEvents, ServerToClientEvents } from './lib/types.ts';
+import type { ClientToServerEvents, ServerToClientEvents } from './types/chat.ts';
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
 import { saveMessage, getMessagesByRoom } from './lib/db.ts';
-import { activeUsers, getUsersInRoom } from './lib/active.ts';
+import { activeUsers, getUsersInRoom, isUsernameTaken } from './lib/users.ts';
+import { createSystemMessage } from './lib/system.ts';
 const app = express();
 
 app.use(cors());
@@ -13,17 +14,6 @@ app.set('port', 3000);
 app.set('client', 'http://localhost:5173');
 
 const server = http.createServer(app);
-
-function createSystemMessage(room: string, text: string): ChatMessage {
-  return {
-    id: Date.now() + Math.random(),
-    room: room,
-    author: 'System',
-    text: text,
-    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    isSystem: true,
-  }
-}
 
 const io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
   cors: {
@@ -34,9 +24,19 @@ const io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
 
 io.on('connection', (socket) => {
   console.info(`Uesr connected: ${socket.id}`);
-  socket.on('join_room', ({room, username}) => {
+  socket.on('join_room', ({room, username}, callback) => {
+    const trimmedName = username.trim();
+    if (!trimmedName) {
+      callback?.({ ok: false, error: "Username cannot be empty"});
+      return;
+    }
+    
+    if (isUsernameTaken(trimmedName, socket.id)) {
+      callback?.({ ok: false, error: `"${trimmedName}" is aleady taken, choose another name.`});
+      return;
+    }
     socket.join(room);
-    activeUsers.set(socket.id, { username, room });
+    activeUsers.set(socket.id, { username: trimmedName, room });
     console.info(`User ${socket.id} joined room ${room}`);
 
     const history = getMessagesByRoom(room);
@@ -44,7 +44,8 @@ io.on('connection', (socket) => {
     
     io.to(room).emit('room_users', { room, users: getUsersInRoom(room)});
 
-    socket.to(room).emit('receive_message', createSystemMessage(room, `${username} joined #${room}`));
+    socket.to(room).emit('receive_message', createSystemMessage(room, `${trimmedName} joined #${room}`));
+    callback?.({ ok: true });
   });
 
   socket.on('leave_room', (room) => {

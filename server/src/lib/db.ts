@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import type { ChatMessage } from './types.ts';
+import type { ChatMessage } from '../types/chat.ts';
 
 const db = new Database('chat.db');
 

@@ -3,7 +3,7 @@ import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
-import { saveMessage, getMessagesByRoom } from './lib/db.ts';
+import { saveMessage, getMessagesByRoom, getRooms, createRoom } from './lib/db.ts';
 import { activeUsers, getUsersInRoom, isUsernameTaken } from './lib/users.ts';
 import { createSystemMessage } from './lib/system.ts';
 const app = express();
@@ -24,6 +24,19 @@ const io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
 
 io.on('connection', (socket) => {
   console.info(`Uesr connected: ${socket.id}`);
+  socket.emit('room_list', getRooms());
+  
+  socket.on('create_room', (roomName, callback) => {
+    const result = createRoom(roomName);
+    if(!result.ok) {
+      callback?.(result);
+      return;
+    }
+
+    io.emit('room_list', getRooms());
+    callback?.({ ok: true });
+  });
+
   socket.on('join_room', ({room, username}, callback) => {
     const trimmedName = username.trim();
     if (!trimmedName) {

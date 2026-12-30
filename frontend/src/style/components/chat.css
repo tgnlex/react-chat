@@ -44,7 +44,27 @@
 }
 
 .chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border-color);
   font-size: 1.05rem;
+}
+
+.leave-button {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: var(--error-border);
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.leave-button:hover {
+  background-color: var(--error-text);
+  color: var(--bg-app);
 }

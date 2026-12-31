@@ -1,0 +1,52 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@import "./reset/main.css" layer(reset);
+@import "./tokens/main.css"  layer(tokens);
+@import "./components/chat.css" layer(components);
+@import "./components/message-list.css" layer(components);
+@import "./components/message-form.css" layer(components);
+@import "./components/join-form.css" layer(components);
+@import "./components/room-selector.css" layer(components);
+@import "./components/user-list.css" layer(components);
+@import "./utilities/main.css" layer(utilities);
+
+@layer base {
+  :root {
+    font: 18px/145% var(--sans);
+    letter-spacing: 0.18px;
+    color-scheme: light dark;
+    color: var(--text-primary);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (max-width: 1024px) {
+      font-size: 16px;
+    }
+  }
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--sans); 
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-sidebar);
+    border-radius: var(--radius-sm);
+    line-height: 135%;
+  }
+}
+
+

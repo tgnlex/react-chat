@@ -1,0 +1,97 @@
+:root {
+  /* --- Color Palettte */
+  --slate-950-rgb: 15, 23, 42;
+  --slate-900-rgb: 30, 41, 59;
+  --slate-700-rgb: 51, 65, 85;
+  --slate-400-rgb: 148, 163, 184;
+  --slate-50-rgb: 248, 250, 252;
+  --sky-400-rgb: 56, 189, 248;
+  --sky-600-rgb: 2, 132, 199;
+  --green-500-rgb: 34, 197, 94;
+  --error-rgb: 248, 113, 113;
+
+  /* Semantic surface and text tokens */
+  --bg-app: rgba(var(--slate-950-rgb), 1);
+  --bg-sidebar: rgba(var(--slate-900-rgb), 1);
+  --bg-panel: rgba(var(--slate-950-rgb), 0.95);
+  --bg-input: rgba(var(--slate-900-rgb), 1);
+  --bg-message: rgba(var(--slate-900-rgb), 1);
+  --border-color: rgba(var(--slate-700-rgb), 1);
+  --text-primary: rgba(var(--slate-50-rgb), 1);
+  --text-muted: rgba(var(--slate-400-rgb), 1);
+  --btn-primary: rgba(var(--slate-950-rgb), 1);
+  
+  /* --- Interactive & Status Tokens --- */
+  --accent: rgba(var(--sky-400-rgb), 1);
+  --accent-hover: rgba(var(--sky-600-rgb), 1);
+  --accent-subtle: rgba(var(--sky-400-rgb), 0.15);
+  --accent-active: rgba(var(--sky-400-rgb), 0.25);
+  --status-online: rgba(var(--green-500-rgb), 1);
+
+  --error-text: rgba(var(--error-rgb), 1);
+  --error-bg: rgba(var(--error-rgb), 0.12);
+  --error-border-color: rgba(var(--error-rgb), 0.35);
+  --error-border: 1px solid var(--error-border-color);
+
+  /* --- Font Families --- */
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* --- Fluid Typography --- */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.15vw, 0.8rem);
+  --text-sm: clamp(0.82rem, 0.8rem + 0.2vw, 0.92rem);
+  --text-base: clamp(0.92rem, 0.88rem + 0.25vw, 1rem);
+  --text-lg: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);
+  
+  /* --- Fluid Spacing --- */
+  --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.4rem);
+  --space-sm: clamp(0.5rem, 0.45rem + 0.3vw, 0.75rem);
+  --space-md: clamp(0.75rem, 0.65rem + 0.5vw, 1.25rem);
+  --space-lg: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+
+  /* --- Layout ---*/
+  --sidebar-width: clamp(190px, 20vw, 250px);
+  --users-width: clamp(170px, 18vw, 220px);
+  /* --- Radii --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --radius-circle: 100%;
+
+  /* --- For Join Form and Message Form --- */
+  --btn-radius: var(--radius-md);
+  --btn-pad: var(--space-sm) var(--space-md);
+  --btn-transition: background-color 0.15s ease;
+
+  --input-border: 1px solid var(--border-color);
+  --input-radius: var(--radius-md);
+  --input-pad: var(--space-sm) var(--space-md);
+  --input-fs: var(--text-base);
+
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+  --bg-app: rgba(var(--slate-100-rgb), 1);
+  --bg-sidebar: rgba(var(--white-rgb), 1);
+  --bg-panel: rgba(var(--slate-50-rgb), 1);
+  --bg-input: rgba(var(--white-rgb), 1);
+  --bg-message: rgba(var(--white-rgb), 1);
+  --border-color: rgba(var(--slate-300-rgb), 1);
+  --text-primary: rgba(var(--slate-950-rgb), 1);
+  --text-muted: rgba(var(--slate-600-rgb), 1);
+  --btn-primary: rgba(var(--white-rgb), 1);
+
+  --accent: rgba(var(--sky-600-rgb), 1);
+  --accent-hover: rgba(var(--sky-700-rgb), 1);
+  --accent-subtle: rgba(var(--sky-600-rgb), 0.1);
+  --accent-active: rgba(var(--sky-600-rgb), 0.18);
+
+  --error-text: rgba(var(--error-dark-rgb), 1);
+  --error-bg: rgba(var(--error-dark-rgb), 0.08);
+  --error-border-color: rgba(var(--error-dark-rgb), 0.3);
+}

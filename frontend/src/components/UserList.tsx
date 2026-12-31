@@ -5,7 +5,8 @@ interface UserListProps {
 }
 
 
-function UserList({ users, currentUser }: UserListProps) {
+function UserList(props: UserListProps) {
+  const { users, currentUser } = props;
   return (
     <aside className="user-sidebar">
       <div className="user-sidebar-header">

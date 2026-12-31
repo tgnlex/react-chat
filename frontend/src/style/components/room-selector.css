@@ -51,11 +51,6 @@
     color: var(--text-primary);
     padding: var(--space-xs) var(--space-sm);
     font-size: var(--text-xs);
-    outline: none;
-
-    &:focus {
-      border-color: var(--accent);
-    }
   }
   & button {
     background-color: var(--accent);

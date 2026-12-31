@@ -9,7 +9,7 @@
   --sky-600-rgb: 2, 132, 199;
   --green-500-rgb: 34, 197, 94;
   --error-rgb: 248, 113, 113;
-
+  
   /* Semantic surface and text tokens */
   --bg-app: rgba(var(--slate-950-rgb), 1);
   --bg-sidebar: rgba(var(--slate-900-rgb), 1);
@@ -20,19 +20,21 @@
   --text-primary: rgba(var(--slate-50-rgb), 1);
   --text-muted: rgba(var(--slate-400-rgb), 1);
   --btn-primary: rgba(var(--slate-950-rgb), 1);
-  
-  /* --- Interactive & Status Tokens --- */
+  /*--- Interactive & Status Tokens --- */
   --accent: rgba(var(--sky-400-rgb), 1);
   --accent-hover: rgba(var(--sky-600-rgb), 1);
   --accent-subtle: rgba(var(--sky-400-rgb), 0.15);
   --accent-active: rgba(var(--sky-400-rgb), 0.25);
   --status-online: rgba(var(--green-500-rgb), 1);
-
+  /* --- Error Tokens --- */
   --error-text: rgba(var(--error-rgb), 1);
   --error-bg: rgba(var(--error-rgb), 0.12);
   --error-border-color: rgba(var(--error-rgb), 0.35);
   --error-border: 1px solid var(--error-border-color);
-
+  /* --- Scrollbar Tokens ---*/
+  --scrollbar-thumb: rgba(var(--slate-700-rgb), 0.7);
+  --scrollbar-thumb-hover: rgba(var(--slate-400-rgb), 0.6);
+  --focus-ring-color: rgba(var(--sky-400-rgb), 0.55);  /*
   /* --- Font Families --- */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -76,6 +78,16 @@
 :root[data-theme="light"] {
     color-scheme: light;
 
+      /* Light Palette Channels (defined right here so nothing is missing) */
+  --slate-100-rgb: 241, 245, 249;
+  --slate-200-rgb: 226, 232, 240;
+  --slate-300-rgb: 203, 213, 225;
+  --slate-600-rgb: 71, 85, 105;
+  --slate-800-rgb: 30, 41, 59;
+  --white-rgb: 255, 255, 255;
+  --sky-700-rgb: 3, 105, 161;
+  --error-dark-rgb: 220, 38, 38;
+  /* --- Semantic Surface and Text Tokens --- */
   --bg-app: rgba(var(--slate-100-rgb), 1);
   --bg-sidebar: rgba(var(--white-rgb), 1);
   --bg-panel: rgba(var(--slate-50-rgb), 1);
@@ -85,13 +97,17 @@
   --text-primary: rgba(var(--slate-950-rgb), 1);
   --text-muted: rgba(var(--slate-600-rgb), 1);
   --btn-primary: rgba(var(--white-rgb), 1);
-
+   /*--- Interactive and Status Tokens ---*/ 
   --accent: rgba(var(--sky-600-rgb), 1);
   --accent-hover: rgba(var(--sky-700-rgb), 1);
   --accent-subtle: rgba(var(--sky-600-rgb), 0.1);
   --accent-active: rgba(var(--sky-600-rgb), 0.18);
-
+  /*--- Error Tokens --- */
   --error-text: rgba(var(--error-dark-rgb), 1);
   --error-bg: rgba(var(--error-dark-rgb), 0.08);
   --error-border-color: rgba(var(--error-dark-rgb), 0.3);
+  /* --- Scrollbar Tokens --- */
+  --scrollbar-thumb: rgba(var(--slate-300-rgb), 0.9);
+  --scrollbar-thumb-hover: rgba(var(--slate-400-rgb), 0.9);
+  --focus-ring-color: rgba(var(--sky-600-rgb), 0.45);
 }

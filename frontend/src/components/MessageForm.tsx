@@ -5,8 +5,9 @@ interface MessageFormProps {
   onTypingChange: (isTyping: boolean) => void;
 }
 
-function MessageForm({ onSendMessage, onTypingChange }: MessageFormProps) {
+function MessageForm(props: MessageFormProps) {
   const [text, setText] = useState<string>('');
+  const { onSendMessage, onTypingChange } = props;
   const isTypingRef = useRef(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

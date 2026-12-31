@@ -5,7 +5,7 @@
   padding: var(--space-lg);
   background-color: var(--bg-sidebar);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg)''
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -20,10 +20,6 @@
     color: var(--text-primary);
     padding: var(--input-pad);
     font-size: var(--input-fs);
-    outline: none;
-    &:focus {
-      border-color: var(--accent);
-    }
   }
   & button {
     background-color: var(--accent);
@@ -43,8 +39,6 @@
 
 
 
-.join-form button {
- }
 
 .join-error {
   color: var(--error-text);

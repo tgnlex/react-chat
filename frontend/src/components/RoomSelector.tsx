@@ -6,10 +6,10 @@ interface RoomSelectorProps {
   onCreateRoom: (roomName: string, onSuccess: () => void, onError: (msg: string) => void) => void;
 }
 
-function RoomSelector({ currentRoom, rooms, onSelectRoom, onCreateRoom }: RoomSelectorProps) {
+function RoomSelector(props: RoomSelectorProps) {
   const [newRoom, setNewRoom] = useState('');
   const [error, setError] = useState('');
-
+  const { currentRoom, rooms, onSelectRoom, onCreateRoom } = props;
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!newRoom.trim()) return;

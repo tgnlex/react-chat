@@ -5,7 +5,8 @@ interface MessageListProps {
   messages: ChatMessage[];
 }
 
-function MessageList({ messages }: MessageListProps) {
+function MessageList(props: MessageListProps) {
+  const { messages } = props;
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

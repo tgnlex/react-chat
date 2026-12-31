@@ -3,6 +3,8 @@
 @import "./reset/main.css" layer(reset);
 @import "./tokens/main.css"  layer(tokens);
 @import "./components/chat.css" layer(components);
+@import "./components/chat-header.css" layer(components);
+@import "./components/chat-sidebar.css" layer(components);
 @import "./components/message-list.css" layer(components);
 @import "./components/message-form.css" layer(components);
 @import "./components/join-form.css" layer(components);
@@ -46,6 +48,39 @@
     background: var(--bg-sidebar);
     border-radius: var(--radius-sm);
     line-height: 135%;
+  }
+  
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-color);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring-color);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  ::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--radius-pill);
+    border: 2xp solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
   }
 }
 
